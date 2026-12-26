@@ -32,6 +32,7 @@ model User {
   refreshTokens     RefreshToken[]
 
   @@map("users")
+  @@rls
 }
 
 model Project {
@@ -47,6 +48,7 @@ model Project {
   tasks     Task[]
 
   @@map("project")
+  @@rls
 }
 
 model AssignProject {
@@ -59,6 +61,7 @@ model AssignProject {
   
   @@id([projectId, userId])
   @@map("assign_project")
+  @@rls
 }
 
 model Task {
@@ -72,6 +75,7 @@ model Task {
 
   @@unique([id, projectId])
   @@map("task")
+  @@rls
 }
 
 model TaskAssignee{
@@ -84,6 +88,7 @@ model TaskAssignee{
 
   @@id([userId, taskId])
   @@map("task_assignee")
+  @@rls
 }
 
 model RefreshToken {
@@ -97,4 +102,5 @@ model RefreshToken {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("refresh_tokens")
+  @@rls
 }
