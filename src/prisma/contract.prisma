@@ -16,6 +16,12 @@ enum Status {
   COMPLETE
 }
 
+enum Priority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
 model User {
   id              Int                @id @default(autoincrement())
   userName        String             @unique @map("user_name")
@@ -36,16 +42,22 @@ model User {
 }
 
 model Project {
-  id          Int    @id @default(autoincrement())
-  name        String
-  managerId   Int    @map("manager_id")
-  coManagerId Int?   @map("co_manager_id")
-  status      Status @default(TO_DO)
+  id              Int                   @id @default(autoincrement())
+  name            String
+  description     String?
+  managerId       Int                   @map("manager_id")
+  coManagerId     Int?                  @map("co_manager_id")
+  status          Status                @default(TO_DO)
+  scheduleStart   TimestamptzJsDate?    @map("schedule_start")
+  scheduleFinish  TimestamptzJsDate?    @map("schedule_finish")
+  createdAt       TimestamptzJsDate     @default(now()) @map("created_at")
+  updatedAt       TimestamptzJsDate     @onCreate(now()) @onUpdate(now()) @map("updated_at")
+  finishedAt      TimestamptzJsDate?    @map("finished_at")
 
-  manager   User            @relation("Manager", fields: [managerId], references: [id])
-  coManager User?           @relation("CoManager", fields: [coManagerId], references: [id])
-  members   AssignProject[]
-  tasks     Task[]
+  manager         User                  @relation("Manager", fields: [managerId], references: [id])
+  coManager       User?                 @relation("CoManager", fields: [coManagerId], references: [id])
+  members         AssignProject[]
+  tasks           Task[]
 
   @@map("project")
   @@rls
@@ -65,10 +77,17 @@ model AssignProject {
 }
 
 model Task {
-  id          Int              @id @default(autoincrement())
-  title       String
-  projectId   Int              @map("project_id")
-  status      Status           @default(TO_DO)
+  id              Int                   @id @default(autoincrement())
+  title           String
+  projectId       Int                   @map("project_id")
+  status          Status                @default(TO_DO)
+  description     String?
+  priority        Priority              @default(MEDIUM)
+  scheduleStart   TimestamptzJsDate?    @map("schedule_start")
+  scheduleFinish  TimestamptzJsDate?    @map("schedule_finish")
+  createdAt       TimestamptzJsDate     @default(now()) @map("created_at")
+  updatedAt       TimestamptzJsDate     @onCreate(now()) @onUpdate(now()) @map("updated_at")
+  finishedAt      TimestamptzJsDate?    @map("finished_at")
 
   project    Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
   assignees  TaskAssignee[]      
