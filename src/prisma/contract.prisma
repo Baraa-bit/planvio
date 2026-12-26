@@ -62,13 +62,13 @@ model AssignProject {
 }
 
 model Task {
-  id        Int    @id @default(autoincrement())
-  title     String
-  projectId Int    @map("project_id")
-  status    Status @default(TO_DO)
+  id          Int              @id @default(autoincrement())
+  title       String
+  projectId   Int              @map("project_id")
+  status      Status           @default(TO_DO)
 
-  project           Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  taskAssignee      TaskAssignee[]
+  project    Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assignees  TaskAssignee[]      
 
   @@unique([id, projectId])
   @@map("task")
@@ -77,7 +77,7 @@ model Task {
 model TaskAssignee{
   userId    Int   @map("user_id")
   taskId    Int   @map("task_id")
-  projectId Int @map("project_id")
+  projectId Int   @map("project_id")
 
   task      Task              @relation(fields: [taskId, projectId], references: [id, projectId], onDelete: Cascade)
   member    AssignProject     @relation(fields: [projectId, userId], references: [projectId, userId], onDelete: Cascade)
