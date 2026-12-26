@@ -1,0 +1,100 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum UserRole {
+  ADMIN
+  MEMBER
+}
+
+enum Status {
+  TO_DO
+  IN_PROGRESS
+  COMPLETE
+}
+
+model User {
+  id              Int                @id @default(autoincrement())
+  userName        String             @unique @map("user_name")
+  email           String             @unique
+  role            UserRole           @default(MEMBER)
+  passwordHash    String             @map("password_hash")
+  emailVerifiedAt TimestamptzJsDate? @map("email_verified_at")
+  createdAt       TimestamptzJsDate  @default(now()) @map("created_at")
+  updatedAt       TimestamptzJsDate  @onCreate(now()) @onUpdate(now()) @map("updated_at")
+
+  managedProjects   Project[]       @relation("Manager")
+  coManagedProjects Project[]       @relation("CoManager")
+  memberships       AssignProject[]
+  refreshTokens     RefreshToken[]
+
+  @@map("users")
+}
+
+model Project {
+  id          Int    @id @default(autoincrement())
+  name        String
+  managerId   Int    @map("manager_id")
+  coManagerId Int?   @map("co_manager_id")
+  status      Status @default(TO_DO)
+
+  manager   User            @relation("Manager", fields: [managerId], references: [id])
+  coManager User?           @relation("CoManager", fields: [coManagerId], references: [id])
+  members   AssignProject[]
+  tasks     Task[]
+
+  @@map("project")
+}
+
+model AssignProject {
+  projectId Int @map("project_id")
+  userId    Int @map("user_id")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskAssignments TaskAssignee[]
+  
+  @@id([projectId, userId])
+  @@map("assign_project")
+}
+
+model Task {
+  id        Int    @id @default(autoincrement())
+  title     String
+  projectId Int    @map("project_id")
+  status    Status @default(TO_DO)
+
+  project           Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  taskAssignee      TaskAssignee[]
+
+  @@unique([id, projectId])
+  @@map("task")
+}
+
+model TaskAssignee{
+  userId    Int   @map("user_id")
+  taskId    Int   @map("task_id")
+  projectId Int @map("project_id")
+
+  task      Task              @relation(fields: [taskId, projectId], references: [id, projectId], onDelete: Cascade)
+  member    AssignProject     @relation(fields: [projectId, userId], references: [projectId, userId], onDelete: Cascade)
+
+  @@id([userId, taskId])
+  @@map("task_assignee")
+}
+
+model RefreshToken {
+  id        Int                @id @default(autoincrement())
+  userId    Int                @map("user_id")
+  tokenHash String             @unique @map("token_hash")
+  expiresAt TimestamptzJsDate  @map("expires_at")
+  revokedAt TimestamptzJsDate? @map("revoked_at")
+  createdAt TimestamptzJsDate  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
