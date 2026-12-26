@@ -699,6 +699,38 @@
     "namespaces": {
       "public": {
         "entries": {
+          "rls": {
+            "assign_project": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "assign_project"
+            },
+            "project": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "project"
+            },
+            "refresh_tokens": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "refresh_tokens"
+            },
+            "task": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "task"
+            },
+            "task_assignee": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "task_assignee"
+            },
+            "users": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "users"
+            }
+          },
           "table": {
             "assign_project": {
               "columns": {
@@ -1274,7 +1306,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "b322144dfdde5d752b3a38c4ca4652a8bdc8b410c610301b7d11942550a3ee75"
+    "storageHash": "9400af6bcdee282f43155413e6127676ae1b1b12f5610833110eb0fa618c8f43"
   },
   "execution": {
     "executionHash": "1a481d934bd0814953b26dafd93c0632bb30e0c39ce3b651648d04bf09762916",
