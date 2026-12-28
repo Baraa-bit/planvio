@@ -63,6 +63,23 @@
               }
             ]
           },
+          "ScheduleStatus": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "EARLY",
+                "value": "EARLY"
+              },
+              {
+                "name": "ON_SCHEDULE",
+                "value": "ON_SCHEDULE"
+              },
+              {
+                "name": "LATE",
+                "value": "LATE"
+              }
+            ]
+          },
           "Status": {
             "codecId": "pg/text@1",
             "members": [
@@ -100,14 +117,14 @@
               "projectId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
               "userId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               }
@@ -181,7 +198,7 @@
               "coManagerId": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -209,14 +226,14 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
               "managerId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -239,6 +256,19 @@
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
                   "kind": "scalar"
+                }
+              },
+              "scheduleStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "ScheduleStatus",
+                  "namespaceId": "public",
+                  "plane": "domain"
                 }
               },
               "status": {
@@ -355,6 +385,9 @@
                 "scheduleStart": {
                   "column": "schedule_start"
                 },
+                "scheduleStatus": {
+                  "column": "scheduleStatus"
+                },
                 "status": {
                   "column": "status"
                 },
@@ -385,7 +418,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -406,7 +439,7 @@
               "userId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               }
@@ -480,7 +513,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -500,7 +533,7 @@
               "projectId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -516,6 +549,19 @@
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
                   "kind": "scalar"
+                }
+              },
+              "scheduleStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "ScheduleStatus",
+                  "namespaceId": "public",
+                  "plane": "domain"
                 }
               },
               "status": {
@@ -607,6 +653,9 @@
                 "scheduleStart": {
                   "column": "schedule_start"
                 },
+                "scheduleStatus": {
+                  "column": "scheduleStatus"
+                },
                 "status": {
                   "column": "status"
                 },
@@ -626,21 +675,21 @@
               "projectId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
               "taskId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
               "userId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               }
@@ -745,7 +794,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -927,13 +976,13 @@
             "assign_project": {
               "columns": {
                 "project_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "user_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 }
               },
@@ -1008,6 +1057,11 @@
             "project": {
               "checks": [
                 {
+                  "expression": "\"scheduleStatus\" IN ('EARLY', 'ON_SCHEDULE', 'LATE')",
+                  "name": "project_scheduleStatus_check_50c7b489",
+                  "prefix": "project_scheduleStatus_check"
+                },
+                {
                   "expression": "\"status\" IN ('TO_DO', 'IN_PROGRESS', 'COMPLETE')",
                   "name": "project_status_check_0175cb95",
                   "prefix": "project_status_check"
@@ -1015,8 +1069,8 @@
               ],
               "columns": {
                 "co_manager_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": true
                 },
                 "created_at": {
@@ -1039,23 +1093,34 @@
                   "nullable": true
                 },
                 "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "manager_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "name": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
+                },
+                "scheduleStatus": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "EARLY"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "ScheduleStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
                 "schedule_finish": {
                   "codecId": "pg/timestamptz-date@1",
@@ -1170,12 +1235,8 @@
                   "nullable": false
                 },
                 "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "revoked_at": {
@@ -1189,8 +1250,8 @@
                   "nullable": false
                 },
                 "user_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 }
               },
@@ -1247,6 +1308,11 @@
                   "prefix": "task_priority_check"
                 },
                 {
+                  "expression": "\"scheduleStatus\" IN ('EARLY', 'ON_SCHEDULE', 'LATE')",
+                  "name": "task_scheduleStatus_check_50c7b489",
+                  "prefix": "task_scheduleStatus_check"
+                },
+                {
                   "expression": "\"status\" IN ('TO_DO', 'IN_PROGRESS', 'COMPLETE')",
                   "name": "task_status_check_0175cb95",
                   "prefix": "task_status_check"
@@ -1273,12 +1339,8 @@
                   "nullable": true
                 },
                 "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "priority": {
@@ -1297,9 +1359,24 @@
                   }
                 },
                 "project_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
+                },
+                "scheduleStatus": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "EARLY"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "ScheduleStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
                 "schedule_finish": {
                   "codecId": "pg/timestamptz-date@1",
@@ -1386,18 +1463,18 @@
             "task_assignee": {
               "columns": {
                 "project_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "task_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "user_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 }
               },
@@ -1525,12 +1602,8 @@
                   }
                 },
                 "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "password_hash": {
@@ -1601,6 +1674,14 @@
                 "LOW"
               ]
             },
+            "ScheduleStatus": {
+              "kind": "valueSet",
+              "values": [
+                "EARLY",
+                "ON_SCHEDULE",
+                "LATE"
+              ]
+            },
             "Status": {
               "kind": "valueSet",
               "values": [
@@ -1622,12 +1703,23 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "0cc1a839d43bd1078b3585a807f8075a4046b0cc0e604a8d66ea66b9e38ba7bd"
+    "storageHash": "27fe3a4bde3bac13889491f7cf6f667ac74a6c613c29b3eff08e222f93075f2e"
   },
   "execution": {
-    "executionHash": "9f75c7cced2e1f368b7961cda75115f0f4c149b5ccaf5855c31a88f1863a644c",
+    "executionHash": "cfc7f5095e0a5778d3f1c6af02257f1e319546e7fce836ba7e9d283728ad076f",
     "mutations": {
       "defaults": [
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "project",
+            "field": "id",
+            "namespace": "public"
+          }
+        },
         {
           "onCreate": {
             "id": "timestampNow",
@@ -1645,6 +1737,28 @@
         },
         {
           "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "refresh_tokens",
+            "field": "id",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "task",
+            "field": "id",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
             "id": "timestampNow",
             "kind": "generator"
           },
@@ -1655,6 +1769,17 @@
           "ref": {
             "entry": "task",
             "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "users",
+            "field": "id",
             "namespace": "public"
           }
         },
