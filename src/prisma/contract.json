@@ -33,6 +33,19 @@
     "namespaces": {
       "public": {
         "enum": {
+          "Gender": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "MALE",
+                "value": "MALE"
+              },
+              {
+                "name": "FEMALE",
+                "value": "FEMALE"
+              }
+            ]
+          },
           "Priority": {
             "codecId": "pg/text@1",
             "members": [
@@ -688,6 +701,13 @@
           },
           "User": {
             "fields": {
+              "birthDate": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -707,6 +727,19 @@
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
                   "kind": "scalar"
+                }
+              },
+              "gender": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "Gender",
+                  "namespaceId": "public",
+                  "plane": "domain"
                 }
               },
               "id": {
@@ -815,6 +848,9 @@
             },
             "storage": {
               "fields": {
+                "birthDate": {
+                  "column": "birth_date"
+                },
                 "createdAt": {
                   "column": "created_at"
                 },
@@ -823,6 +859,9 @@
                 },
                 "emailVerifiedAt": {
                   "column": "email_verified_at"
+                },
+                "gender": {
+                  "column": "gender"
                 },
                 "id": {
                   "column": "id"
@@ -1439,12 +1478,22 @@
             "users": {
               "checks": [
                 {
+                  "expression": "\"gender\" IN ('MALE', 'FEMALE')",
+                  "name": "users_gender_check_9e8dd636",
+                  "prefix": "users_gender_check"
+                },
+                {
                   "expression": "\"role\" IN ('ADMIN', 'MEMBER')",
                   "name": "users_role_check_ddb31015",
                   "prefix": "users_role_check"
                 }
               ],
               "columns": {
+                "birth_date": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true
+                },
                 "created_at": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -1463,6 +1512,17 @@
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
                   "nullable": true
+                },
+                "gender": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "Gender",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
                 "id": {
                   "codecId": "pg/int4@1",
@@ -1526,6 +1586,13 @@
             }
           },
           "valueSet": {
+            "Gender": {
+              "kind": "valueSet",
+              "values": [
+                "MALE",
+                "FEMALE"
+              ]
+            },
             "Priority": {
               "kind": "valueSet",
               "values": [
@@ -1555,7 +1622,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "e79fcdfa06c23b835f004ba4cbbad09bad263915447ea796fe7e92d82bb31adc"
+    "storageHash": "0cc1a839d43bd1078b3585a807f8075a4046b0cc0e604a8d66ea66b9e38ba7bd"
   },
   "execution": {
     "executionHash": "9f75c7cced2e1f368b7961cda75115f0f4c149b5ccaf5855c31a88f1863a644c",

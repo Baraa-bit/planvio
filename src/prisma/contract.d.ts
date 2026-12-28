@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'e79fcdfa06c23b835f004ba4cbbad09bad263915447ea796fe7e92d82bb31adc'>;
+  StorageHashBase<'0cc1a839d43bd1078b3585a807f8075a4046b0cc0e604a8d66ea66b9e38ba7bd'>;
 export type ExecutionHash =
   ExecutionHashBase<'9f75c7cced2e1f368b7961cda75115f0f4c149b5ccaf5855c31a88f1863a644c'>;
 export type ProfileHash =
@@ -310,6 +310,7 @@ type FieldTypeOverrides = {
         };
       };
       readonly User: {
+        readonly gender: { readonly output: 'MALE' | 'FEMALE'; readonly input: 'MALE' | 'FEMALE' };
         readonly role: { readonly output: 'ADMIN' | 'MEMBER'; readonly input: 'ADMIN' | 'MEMBER' };
       };
     };
@@ -350,6 +351,7 @@ type ColumnTypeOverrides = {
       };
     };
     readonly users: {
+      readonly gender: { readonly output: 'MALE' | 'FEMALE'; readonly input: 'MALE' | 'FEMALE' };
       readonly role: { readonly output: 'ADMIN' | 'MEMBER'; readonly input: 'ADMIN' | 'MEMBER' };
     };
   };
@@ -431,9 +433,11 @@ export namespace Models {
     readonly [RelationKeys]?: 'member' | 'task';
   };
   export type public_User = {
+    birthDate: FieldOutputTypes['public']['User']['birthDate'];
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     email: FieldOutputTypes['public']['User']['email'];
     emailVerifiedAt: FieldOutputTypes['public']['User']['emailVerifiedAt'];
+    gender: FieldOutputTypes['public']['User']['gender'];
     id: FieldOutputTypes['public']['User']['id'];
     passwordHash: FieldOutputTypes['public']['User']['passwordHash'];
     role: FieldOutputTypes['public']['User']['role'];
@@ -898,6 +902,12 @@ type ContractBase = Omit<
             };
             readonly users: {
               columns: {
+                readonly birth_date: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly created_at: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -914,6 +924,12 @@ type ContractBase = Omit<
                 readonly email_verified_at: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly gender: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
                   readonly nullable: true;
                   readonly many: false;
                 };
@@ -966,6 +982,10 @@ type ContractBase = Omit<
             };
           };
           readonly valueSet: {
+            readonly Gender: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['MALE', 'FEMALE'];
+            };
             readonly Priority: {
               readonly kind: 'valueSet';
               readonly values: readonly ['HIGH', 'MEDIUM', 'LOW'];
@@ -1397,6 +1417,13 @@ type ContractBase = Omit<
           };
           readonly User: {
             readonly fields: {
+              readonly birthDate: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -1414,6 +1441,10 @@ type ContractBase = Omit<
                   readonly kind: 'scalar';
                   readonly codecId: 'pg/timestamptz-date@1';
                 };
+              };
+              readonly gender: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly id: {
                 readonly nullable: false;
@@ -1489,9 +1520,11 @@ type ContractBase = Omit<
               readonly table: 'users';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly birthDate: { readonly column: 'birth_date' };
                 readonly createdAt: { readonly column: 'created_at' };
                 readonly email: { readonly column: 'email' };
                 readonly emailVerifiedAt: { readonly column: 'email_verified_at' };
+                readonly gender: { readonly column: 'gender' };
                 readonly id: { readonly column: 'id' };
                 readonly passwordHash: { readonly column: 'password_hash' };
                 readonly role: { readonly column: 'role' };
@@ -1502,6 +1535,13 @@ type ContractBase = Omit<
           };
         };
         readonly enum: {
+          readonly Gender: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'MALE'; readonly value: 'MALE' },
+              { readonly name: 'FEMALE'; readonly value: 'FEMALE' },
+            ];
+          };
           readonly Priority: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
@@ -1527,6 +1567,10 @@ type ContractBase = Omit<
           };
         };
         readonly enumMemberTypes?: {
+          readonly Gender: readonly [
+            { readonly name: 'MALE'; readonly value: 'MALE' },
+            { readonly name: 'FEMALE'; readonly value: 'FEMALE' },
+          ];
           readonly Priority: readonly [
             { readonly name: 'HIGH'; readonly value: 'HIGH' },
             { readonly name: 'MEDIUM'; readonly value: 'MEDIUM' },
