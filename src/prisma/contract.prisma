@@ -5,31 +5,31 @@ capabilities {
 }
 
 enum UserRole {
-  ADMIN
-  MEMBER
+  ADMIN = "ADMIN"
+  MEMBER = "MEMBER"
 }
 
 enum Status {
-  TO_DO
-  IN_PROGRESS
-  COMPLETE
+  TO_DO = "TO_DO"
+  IN_PROGRESS = "IN_PROGRESS"
+  COMPLETE = "COMPLETE"
 }
 
 enum ScheduleStatus {
-  EARLY
-  ON_SCHEDULE
-  LATE
+  EARLY = "EARLY"
+  ON_SCHEDULE = "ON_SCHEDULE"
+  LATE = "LATE"
 }
 
 enum Priority {
-  HIGH
-  MEDIUM
-  LOW
+  HIGH = "HIGH"
+  MEDIUM = "MEDIUM"
+  LOW = "LOW"
 }
 
 enum Gender {
-  MALE
-  FEMALE
+  MALE = "MALE"
+  FEMALE = "FEMALE"
 }
 
 model User {
