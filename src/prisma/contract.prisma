@@ -15,6 +15,12 @@ enum Status {
   COMPLETE
 }
 
+enum ScheduleStatus {
+  EARLY
+  ON_SCHEDULE
+  LATE
+}
+
 enum Priority {
   HIGH
   MEDIUM
@@ -54,6 +60,7 @@ model Project {
   managerId      String             @map("manager_id")
   coManagerId    String?            @map("co_manager_id")
   status         Status             @default(TO_DO)
+  scheduleStatus ScheduleStatus     @default(EARLY)
   scheduleStart  TimestamptzJsDate? @map("schedule_start")
   scheduleFinish TimestamptzJsDate? @map("schedule_finish")
   createdAt      TimestamptzJsDate  @default(now()) @map("created_at")
@@ -89,6 +96,7 @@ model Task {
   status         Status             @default(TO_DO)
   description    String?
   priority       Priority           @default(MEDIUM)
+  scheduleStatus ScheduleStatus     @default(EARLY)
   scheduleStart  TimestamptzJsDate? @map("schedule_start")
   scheduleFinish TimestamptzJsDate? @map("schedule_finish")
   createdAt      TimestamptzJsDate  @default(now()) @map("created_at")
