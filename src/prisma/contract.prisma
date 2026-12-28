@@ -1,5 +1,4 @@
 // use prisma-8
-
 capabilities {
   +postgres18
   +postgresDriver
@@ -22,18 +21,25 @@ enum Priority {
   LOW
 }
 
-model User {
-  id              Int                @id @default(autoincrement())
-  userName        String             @unique @map("user_name")
-  email           String             @unique
-  role            UserRole           @default(MEMBER)
-  passwordHash    String             @map("password_hash")
-  emailVerifiedAt TimestamptzJsDate? @map("email_verified_at")
-  createdAt       TimestamptzJsDate  @default(now()) @map("created_at")
-  updatedAt       TimestamptzJsDate  @onCreate(now()) @onUpdate(now()) @map("updated_at")
+enum Gender {
+  MALE
+  FEMALE
+}
 
-  managedProjects   Project[]       @relation("Manager")
-  coManagedProjects Project[]       @relation("CoManager")
+model User {
+  id                Int                @id @default(autoincrement())
+  userName          String             @unique @map("user_name")
+  email             String             @unique
+  role              UserRole           @default(MEMBER)
+  gender            Gender?
+  birthDate         TimestamptzJsDate? @map("birth_date")
+  passwordHash      String             @map("password_hash")
+  emailVerifiedAt   TimestamptzJsDate? @map("email_verified_at")
+  createdAt         TimestamptzJsDate  @default(now()) @map("created_at")
+  updatedAt         TimestamptzJsDate  @onCreate(now()) @onUpdate(now()) @map("updated_at")
+
+  managedProjects   Project[]          @relation("Manager")
+  coManagedProjects Project[]          @relation("CoManager")
   memberships       AssignProject[]
   refreshTokens     RefreshToken[]
 
@@ -42,68 +48,68 @@ model User {
 }
 
 model Project {
-  id              Int                   @id @default(autoincrement())
-  name            String
-  description     String?
-  managerId       Int                   @map("manager_id")
-  coManagerId     Int?                  @map("co_manager_id")
-  status          Status                @default(TO_DO)
-  scheduleStart   TimestamptzJsDate?    @map("schedule_start")
-  scheduleFinish  TimestamptzJsDate?    @map("schedule_finish")
-  createdAt       TimestamptzJsDate     @default(now()) @map("created_at")
-  updatedAt       TimestamptzJsDate     @onCreate(now()) @onUpdate(now()) @map("updated_at")
-  finishedAt      TimestamptzJsDate?    @map("finished_at")
+  id             Int                @id @default(autoincrement())
+  name           String
+  description    String?
+  managerId      Int                @map("manager_id")
+  coManagerId    Int?               @map("co_manager_id")
+  status         Status             @default(TO_DO)
+  scheduleStart  TimestamptzJsDate? @map("schedule_start")
+  scheduleFinish TimestamptzJsDate? @map("schedule_finish")
+  createdAt      TimestamptzJsDate  @default(now()) @map("created_at")
+  updatedAt      TimestamptzJsDate  @onCreate(now()) @onUpdate(now()) @map("updated_at")
+  finishedAt     TimestamptzJsDate? @map("finished_at")
 
-  manager         User                  @relation("Manager", fields: [managerId], references: [id])
-  coManager       User?                 @relation("CoManager", fields: [coManagerId], references: [id])
-  members         AssignProject[]
-  tasks           Task[]
+  manager        User               @relation("Manager", fields: [managerId], references: [id])
+  coManager      User?              @relation("CoManager", fields: [coManagerId], references: [id])
+  members        AssignProject[]
+  tasks          Task[]
 
   @@map("project")
   @@rls
 }
 
 model AssignProject {
-  projectId Int @map("project_id")
-  userId    Int @map("user_id")
+  projectId       Int            @map("project_id")
+  userId          Int            @map("user_id")
 
-  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project         Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   taskAssignments TaskAssignee[]
-  
+
   @@id([projectId, userId])
   @@map("assign_project")
   @@rls
 }
 
 model Task {
-  id              Int                   @id @default(autoincrement())
-  title           String
-  projectId       Int                   @map("project_id")
-  status          Status                @default(TO_DO)
-  description     String?
-  priority        Priority              @default(MEDIUM)
-  scheduleStart   TimestamptzJsDate?    @map("schedule_start")
-  scheduleFinish  TimestamptzJsDate?    @map("schedule_finish")
-  createdAt       TimestamptzJsDate     @default(now()) @map("created_at")
-  updatedAt       TimestamptzJsDate     @onCreate(now()) @onUpdate(now()) @map("updated_at")
-  finishedAt      TimestamptzJsDate?    @map("finished_at")
+  id             Int                @id @default(autoincrement())
+  title          String
+  projectId      Int                @map("project_id")
+  status         Status             @default(TO_DO)
+  description    String?
+  priority       Priority           @default(MEDIUM)
+  scheduleStart  TimestamptzJsDate? @map("schedule_start")
+  scheduleFinish TimestamptzJsDate? @map("schedule_finish")
+  createdAt      TimestamptzJsDate  @default(now()) @map("created_at")
+  updatedAt      TimestamptzJsDate  @onCreate(now()) @onUpdate(now()) @map("updated_at")
+  finishedAt     TimestamptzJsDate? @map("finished_at")
 
-  project    Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  assignees  TaskAssignee[]      
+  project        Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assignees      TaskAssignee[]
 
   @@unique([id, projectId])
   @@map("task")
   @@rls
 }
 
-model TaskAssignee{
-  userId    Int   @map("user_id")
-  taskId    Int   @map("task_id")
-  projectId Int   @map("project_id")
+model TaskAssignee {
+  userId    Int           @map("user_id")
+  taskId    Int           @map("task_id")
+  projectId Int           @map("project_id")
 
-  task      Task              @relation(fields: [taskId, projectId], references: [id, projectId], onDelete: Cascade)
-  member    AssignProject     @relation(fields: [projectId, userId], references: [projectId, userId], onDelete: Cascade)
+  task      Task          @relation(fields: [taskId, projectId], references: [id, projectId], onDelete: Cascade)
+  member    AssignProject @relation(fields: [projectId, userId], references: [projectId, userId], onDelete: Cascade)
 
   @@id([userId, taskId])
   @@map("task_assignee")
@@ -118,7 +124,7 @@ model RefreshToken {
   revokedAt TimestamptzJsDate? @map("revoked_at")
   createdAt TimestamptzJsDate  @default(now()) @map("created_at")
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("refresh_tokens")
   @@rls
