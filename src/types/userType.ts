@@ -1,23 +1,27 @@
 export interface User {
   id: string;
-  userName: String;
-  email: String;
+  userName: string;
+  email: string;
   role: UserRole;
   gender: Gender | null;
-  active: Boolean;
+  active: boolean;
   birthDate: Date | null;
-  passwordHash: String;
+  passwordHash: string;
   emailVerifiedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
 
-export enum UserRole {
-  ADMIN = "ADMIN",
-  MEMBER = "MEMBER",
-}
+export const UserRole = {
+  ADMIN: "ADMIN",
+  MEMBER: "MEMBER",
+} as const;
 
-export enum Gender {
-  MALE = "MALE",
-  FEMALE = "FEMALE",
-}
+export type UserRole = (typeof UserRole)[keyof typeof UserRole];
+
+export const Gender = {
+  MALE: "MALE",
+  FEMALE: "FEMALE",
+} as const;
+
+export type Gender = (typeof Gender)[keyof typeof Gender];
