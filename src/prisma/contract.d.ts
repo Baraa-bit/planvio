@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'27fe3a4bde3bac13889491f7cf6f667ac74a6c613c29b3eff08e222f93075f2e'>;
+  StorageHashBase<'06677dc1ea8df75413296ea42b09962e4da5be7a102704d3a6d430791d7eb8f6'>;
 export type ExecutionHash =
   ExecutionHashBase<'cfc7f5095e0a5778d3f1c6af02257f1e319546e7fce836ba7e9d283728ad076f'>;
 export type ProfileHash =
@@ -451,6 +451,7 @@ export namespace Models {
     readonly [RelationKeys]?: 'member' | 'task';
   };
   export type public_User = {
+    active: FieldOutputTypes['public']['User']['active'];
     birthDate: FieldOutputTypes['public']['User']['birthDate'];
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     email: FieldOutputTypes['public']['User']['email'];
@@ -928,6 +929,16 @@ type ContractBase = Omit<
             };
             readonly users: {
               columns: {
+                readonly active: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
+                  };
+                  readonly many: false;
+                };
                 readonly birth_date: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -1453,6 +1464,10 @@ type ContractBase = Omit<
           };
           readonly User: {
             readonly fields: {
+              readonly active: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
               readonly birthDate: {
                 readonly nullable: true;
                 readonly type: {
@@ -1556,6 +1571,7 @@ type ContractBase = Omit<
               readonly table: 'users';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly active: { readonly column: 'active' };
                 readonly birthDate: { readonly column: 'birth_date' };
                 readonly createdAt: { readonly column: 'created_at' };
                 readonly email: { readonly column: 'email' };

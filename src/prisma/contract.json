@@ -750,6 +750,13 @@
           },
           "User": {
             "fields": {
+              "active": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
               "birthDate": {
                 "nullable": true,
                 "type": {
@@ -897,6 +904,9 @@
             },
             "storage": {
               "fields": {
+                "active": {
+                  "column": "active"
+                },
                 "birthDate": {
                   "column": "birth_date"
                 },
@@ -1566,6 +1576,15 @@
                 }
               ],
               "columns": {
+                "active": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": true
+                  },
+                  "nullable": false
+                },
                 "birth_date": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -1703,7 +1722,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "27fe3a4bde3bac13889491f7cf6f667ac74a6c613c29b3eff08e222f93075f2e"
+    "storageHash": "06677dc1ea8df75413296ea42b09962e4da5be7a102704d3a6d430791d7eb8f6"
   },
   "execution": {
     "executionHash": "cfc7f5095e0a5778d3f1c6af02257f1e319546e7fce836ba7e9d283728ad076f",
