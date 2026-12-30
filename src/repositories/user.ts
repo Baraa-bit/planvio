@@ -1,6 +1,7 @@
 import { db } from "@/src/prisma/db";
 import { hash } from "argon2";
 import * as userType from "@/src/types/userType";
+import { error } from "console";
 
 // id: string;
 // userName: String;
@@ -28,6 +29,28 @@ export async function createUser(
     gender: gender,
     birthDate: birthDate,
   });
+}
+
+async function getUser(email: string): Promise<userType.User> {
+  const user = await db.orm.public.User.where({ email: email })
+    .select(
+      "id",
+      "userName",
+      "email",
+      "role",
+      "gender",
+      "active",
+      "birthDate",
+      "passwordHash",
+      "emailVerifiedAt",
+      "createdAt",
+      "updatedAt",
+    )
+    .first();
+  if (!user) {
+    throw new Error("ERROR: No user found with this email");
+  }
+  return user;
 }
 
 type getUsersType = Pick<userType.User, "id" | "email" | "userName">;
