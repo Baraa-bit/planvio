@@ -1,12 +1,17 @@
 import { getUsers } from "@/src/repositories/user";
 
-export default function Home() {
+export default async function Home() {
+  const users = await getUsers();
   return (
     <div>
-      
-      <div>id: {}</div>
-      <div>name: {}</div>
-      <div>email: {}</div>
+      {users.map((u) => (
+        <div>
+          <div>name: {u.userName}</div>
+          <div>email: {u.email}</div>
+          <div>id: {u.id}</div>
+          <div>======================</div>
+        </div>
+      ))}
     </div>
   );
 }
