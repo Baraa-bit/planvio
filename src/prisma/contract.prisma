@@ -38,6 +38,7 @@ model User {
   email             String             @unique
   role              UserRole           @default(MEMBER)
   gender            Gender?
+  active            Boolean            @default(true)
   birthDate         TimestamptzJsDate? @map("birth_date")
   passwordHash      String             @map("password_hash")
   emailVerifiedAt   TimestamptzJsDate? @map("email_verified_at")
