@@ -48,7 +48,7 @@ async function getUser(email: string): Promise<userType.User> {
     )
     .first();
   if (!user) {
-    throw new Error("ERROR: No user found with this email");
+    throw new Error("ERROR-Repo: No user found with this email");
   }
   return user;
 }
