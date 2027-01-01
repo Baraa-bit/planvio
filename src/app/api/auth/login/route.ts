@@ -7,8 +7,8 @@ export async function POST(request: NextRequest) {
   const result = loginSchema.safeParse(data);
 
   if (!result.success) {
-    result.error;
+    console.error(result.error);
   } else {
-    result.data;
+    console.log(result.data);
   }
 }
